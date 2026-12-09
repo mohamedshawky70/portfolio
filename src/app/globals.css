@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by the `.dark` class on <html> (see the theme script in layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------------ */
+/*  Design tokens                                                            */
+/* ------------------------------------------------------------------------ */
+
+:root {
+  --background: #fbfbfd;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --primary: #7c3aed;
+  --primary-strong: #6d28d9;
+  --primary-soft: #6d28d9;
+  --primary-foreground: #ffffff;
+  --accent: #0891b2;
+  --success: #166534;
+  --ring: #7c3aed;
+
+  /* Effects */
+  --star: 76 29 149;
+  --star-alpha: 0.28;
+  --ray: 124 58 237;
+  --ray-alpha: 0.5;
+  --glow: rgb(139 92 246 / 0.16);
+  --name-from: #0f172a;
+  --name-via: #6d28d9;
+  --name-to: #8b5cf6;
+
+  /* Code window syntax colours */
+  --code-keyword: #7c3aed;
+  --code-type: #0e7490;
+  --code-prop: #1d4ed8;
+  --code-string: #15803d;
+  --code-punct: #64748b;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #121212;
+  --card-foreground: #fafafa;
+  --muted: #1c1c1c;
+  --muted-foreground: #a3a3a3;
+  --border: #2e2e2e;
+  --primary: #8b5cf6;
+  --primary-strong: #7c3aed;
+  --primary-soft: #a78bfa;
+  --primary-foreground: #ffffff;
+  --accent: #22d3ee;
+  --success: #22c55e;
+  --ring: #a78bfa;
+
+  --star: 255 255 255;
+  --star-alpha: 1;
+  --ray: 214 204 255;
+  --ray-alpha: 1;
+  --glow: rgb(139 92 246 / 0.22);
+  --name-from: #fafafa;
+  --name-via: #c4b5fd;
+  --name-to: #8b5cf6;
+
+  --code-keyword: #c084fc;
+  --code-type: #67e8f9;
+  --code-prop: #93c5fd;
+  --code-string: #86efac;
+  --code-punct: #a1a1aa;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-cairo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-kaushan), "Brush Script MT", cursive;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@theme {
+  --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 45s) linear infinite reverse;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 1.2s ease-out both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-blink: blink 1.1s steps(2, start) infinite;
+  --animate-ping-slow: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-dash: dash 1.6s linear infinite;
+  --animate-flow: flow 0.9s linear infinite;
+  --animate-flow-y: flow-y 0.9s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @keyframes ping-slow {
+    75%,
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+  @keyframes flow {
+    to {
+      background-position: 10px 0;
+    }
+  }
+  @keyframes flow-y {
+    to {
+      background-position: 0 8px;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/*  Base                                                                     */
+/* ------------------------------------------------------------------------ */
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 38%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Slim themed scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/*  Utilities                                                                */
+/* ------------------------------------------------------------------------ */
+
+@utility text-gradient-name {
+  background-image: linear-gradient(100deg, var(--name-from) 12%, var(--name-via) 55%, var(--name-to) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+@utility glass {
+  background-color: color-mix(in oklab, var(--card) 72%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Scroll reveal (see components/ui/reveal.tsx). Hidden only once JS is known to run. */
+[data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+.js [data-reveal]:not([data-reveal="shown"]) {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+/* Light rays falling from the top of the viewport. */
+.light-rays {
+  background: conic-gradient(
+    at 50% 0%,
+    transparent 0deg 150deg,
+    rgb(var(--ray) / calc(0.07 * var(--ray-alpha))) 158deg,
+    transparent 164deg,
+    rgb(var(--ray) / calc(0.11 * var(--ray-alpha))) 170deg,
+    transparent 176deg,
+    rgb(var(--ray) / calc(0.16 * var(--ray-alpha))) 180deg,
+    transparent 185deg,
+    rgb(var(--ray) / calc(0.1 * var(--ray-alpha))) 191deg,
+    transparent 198deg,
+    rgb(var(--ray) / calc(0.06 * var(--ray-alpha))) 204deg,
+    transparent 212deg 360deg
+  );
+  mask-image: radial-gradient(ellipse 55% 80% at 50% 0%, #000 0%, transparent 78%);
+  transform-origin: 50% 0%;
+  animation: rays-sway 14s ease-in-out infinite alternate;
+}
+
+@keyframes rays-sway {
+  from {
+    rotate: -2.5deg;
+    opacity: 0.75;
+  }
+  to {
+    rotate: 2.5deg;
+    opacity: 1;
+  }
+}
+
+/* Glowing ring used in the contact section. */
+.orb-ring {
+  background: conic-gradient(from 0deg, #f472b6, #8b5cf6 25%, #22d3ee 50%, #34d399 62%, transparent 75%, #f472b6);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  filter: drop-shadow(0 0 18px rgb(139 92 246 / 0.55)) drop-shadow(0 0 40px rgb(34 211 238 / 0.25));
+}
+
+/* Project list: hover band that slides in from the edge the pointer entered. */
+.project-band {
+  translate: 0 101%;
+  visibility: hidden;
+  transition:
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.45s;
+}
+[data-edge="top"] > .project-band {
+  translate: 0 -101%;
+}
+@media (hover: hover) {
+  .project-row:hover > .project-band {
+    translate: 0 0;
+    visibility: visible;
+    transition:
+      translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+}
+.project-row:not(:hover) > .project-band * {
+  animation-play-state: paused;
+}
+
+/* Respect reduced-motion preferences everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .light-rays {
+    animation: none;
+  }
+  .js [data-reveal]:not([data-reveal="shown"]) {
+    translate: none;
+  }
+}
