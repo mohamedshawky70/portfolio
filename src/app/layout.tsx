@@ -8,6 +8,7 @@ import { RevealObserver } from "@/components/layout/reveal-observer";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { TechSprite } from "@/components/ui/tech";
+import portraitImage from "@/assets/profile/portrait.webp";
 import { profile, socials } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -106,6 +107,7 @@ const personJsonLd = {
   jobTitle: profile.role,
   description: profile.description,
   url: siteUrl,
+  image: new URL(portraitImage.src, siteUrl).toString(),
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressCountry: "EG" },
   sameAs: [socials.github, socials.linkedin, socials.codeforces],

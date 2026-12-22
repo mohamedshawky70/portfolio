@@ -110,6 +110,8 @@
   --animate-dash: dash 1.6s linear infinite;
   --animate-flow: flow 0.9s linear infinite;
   --animate-flow-y: flow-y 0.9s linear infinite;
+  --animate-orbit: orbit 48s linear infinite;
+  --animate-counter-orbit: counter-orbit 48s linear infinite;
 
   @keyframes marquee {
     from {
@@ -171,6 +173,16 @@
   @keyframes flow-y {
     to {
       background-position: 0 8px;
+    }
+  }
+  @keyframes orbit {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes counter-orbit {
+    to {
+      rotate: -360deg;
     }
   }
 }
