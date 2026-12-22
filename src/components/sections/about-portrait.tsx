@@ -59,7 +59,7 @@ export function AboutPortrait() {
         <div className="absolute inset-1 overflow-hidden rounded-full">
           <Image
             src={cutout}
-            alt={`${profile.name}, ${profile.role}, working at his desk`}
+            alt={`Portrait of ${profile.name}, ${profile.role}`}
             sizes={sizes}
             placeholder="blur"
             className="absolute top-[-12%] left-[-7%] h-auto w-[114%] max-w-none"
