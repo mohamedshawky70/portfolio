@@ -7,7 +7,7 @@ type SectionHeadingProps = {
   subtitle?: string;
 };
 
-/** Centred section heading: mono eyebrow, bold violet title, muted subtitle. */
+/** Centred section heading: mono eyebrow, bold title in the primary colour, muted subtitle. */
 export function SectionHeading({ id, eyebrow, title, subtitle }: SectionHeadingProps) {
   return (
     <Reveal className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
