@@ -11,7 +11,7 @@ const methodStyles: Record<Endpoint["method"], string> = {
   POST: "bg-[#49cc90]/15 text-[#5fe0a3] ring-[#49cc90]/40",
   PUT: "bg-[#fca130]/15 text-[#ffb35c] ring-[#fca130]/40",
   DELETE: "bg-[#f93e3e]/15 text-[#ff6b6b] ring-[#f93e3e]/40",
-  WS: "bg-[#a78bfa]/15 text-[#c4b5fd] ring-[#a78bfa]/40",
+  WS: "bg-[#4da39e]/15 text-[#92d3cf] ring-[#4da39e]/40",
 };
 
 function WindowDots() {
@@ -27,11 +27,11 @@ function WindowDots() {
 /** Terminal-style list of real endpoints from the project's API. */
 function ApiVisual({ visual }: { visual: Extract<Project["visual"], { kind: "api" }> }) {
   return (
-    <div className="absolute inset-0 flex flex-col bg-[#0c0c12] bg-[radial-gradient(120%_90%_at_100%_0%,rgb(124_58_237/0.22),transparent_60%)] font-mono text-zinc-300">
+    <div className="absolute inset-0 flex flex-col bg-[#0c0c12] bg-[radial-gradient(120%_90%_at_100%_0%,rgb(57_124_120/0.35),transparent_60%)] font-mono text-zinc-300">
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2.5">
         <WindowDots />
         <span className="truncate text-[0.7rem] text-zinc-400">{visual.title}</span>
-        <span className="ml-auto shrink-0 rounded-full bg-violet-500/15 px-2 py-0.5 text-[0.62rem] text-violet-300 ring-1 ring-violet-400/30 ring-inset">
+        <span className="ml-auto shrink-0 rounded-full bg-[#397c78]/25 px-2 py-0.5 text-[0.62rem] text-[#92d3cf] ring-1 ring-[#4da39e]/40 ring-inset">
           {visual.badge}
         </span>
       </div>
@@ -74,12 +74,12 @@ function FlowConnector() {
   return (
     <>
       <span aria-hidden="true" className="relative flex h-3.5 w-px shrink-0 justify-center lg:hidden">
-        <span className="h-full w-px animate-flow-y bg-[repeating-linear-gradient(180deg,#a78bfa_0_4px,transparent_4px_8px)] bg-[length:1px_8px]" />
-        <ChevronDown className="absolute -bottom-2.5 size-3.5 text-violet-300" />
+        <span className="h-full w-px animate-flow-y bg-[repeating-linear-gradient(180deg,#77c5c0_0_4px,transparent_4px_8px)] bg-[length:1px_8px]" />
+        <ChevronDown className="absolute -bottom-2.5 size-3.5 text-[#92d3cf]" />
       </span>
       <span aria-hidden="true" className="relative hidden h-px w-6 shrink-0 items-center lg:flex">
-        <span className="h-px w-full animate-flow bg-[repeating-linear-gradient(90deg,#a78bfa_0_5px,transparent_5px_10px)] bg-[length:10px_1px]" />
-        <ChevronRight className="absolute -right-2 size-3.5 text-violet-300" />
+        <span className="h-px w-full animate-flow bg-[repeating-linear-gradient(90deg,#77c5c0_0_5px,transparent_5px_10px)] bg-[length:10px_1px]" />
+        <ChevronRight className="absolute -right-2 size-3.5 text-[#92d3cf]" />
       </span>
     </>
   );
@@ -112,7 +112,7 @@ function FlowNode({
 /** Data-flow diagram of AdlerDoo: marketplaces → AdlerDoo → Odoo ERP. */
 function FlowVisual() {
   return (
-    <div className="absolute inset-0 flex flex-col bg-[#0c0c12] bg-[radial-gradient(110%_90%_at_50%_0%,rgb(124_58_237/0.25),transparent_60%)] text-zinc-300">
+    <div className="absolute inset-0 flex flex-col bg-[#0c0c12] bg-[radial-gradient(110%_90%_at_50%_0%,rgb(57_124_120/0.38),transparent_60%)] text-zinc-300">
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2.5 font-mono">
         <WindowDots />
         <span className="truncate text-[0.7rem] text-zinc-400">adlerdoo · sync pipeline</span>
@@ -140,9 +140,9 @@ function FlowVisual() {
           />
         </div>
         <FlowConnector />
-        <div className="flex w-full max-w-[15rem] min-w-0 flex-col items-center rounded-xl border border-violet-400/40 bg-violet-500/10 px-2 py-2.5 text-center shadow-[0_0_30px] shadow-violet-500/25 lg:w-[30%] lg:max-w-none lg:py-3">
+        <div className="flex w-full max-w-[15rem] min-w-0 flex-col items-center rounded-xl border border-[#4da39e]/50 bg-[#397c78]/20 px-2 py-2.5 text-center shadow-[0_0_30px] shadow-[#397c78]/35 lg:w-[30%] lg:max-w-none lg:py-3">
           <span className="text-sm font-black tracking-tight text-white sm:text-base">AdlerDoo</span>
-          <span className="mt-0.5 font-mono text-[0.55rem] leading-tight text-violet-200/80 sm:text-[0.58rem]">
+          <span className="mt-0.5 font-mono text-[0.55rem] leading-tight text-[#b5e3e0]/80 sm:text-[0.58rem]">
             ASP.NET Core · EF Core
           </span>
           <span className="mt-1.5 flex flex-wrap justify-center gap-1">
