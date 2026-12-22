@@ -15,29 +15,29 @@
   --muted: #f1f5f9;
   --muted-foreground: #475569;
   --border: #e2e8f0;
-  --primary: #7c3aed;
-  --primary-strong: #6d28d9;
-  --primary-soft: #6d28d9;
+  --primary: #397c78;
+  --primary-strong: #397c78;
+  --primary-soft: #2f6a66;
   --primary-foreground: #ffffff;
-  --accent: #0891b2;
+  --accent: #2f6a66;
   --success: #166534;
-  --ring: #7c3aed;
+  --ring: #397c78;
 
   /* Effects */
-  --star: 76 29 149;
+  --star: 31 79 75;
   --star-alpha: 0.28;
-  --ray: 124 58 237;
+  --ray: 57 124 120;
   --ray-alpha: 0.5;
-  --glow: rgb(139 92 246 / 0.16);
+  --glow: rgb(57 124 120 / 0.16);
   --name-from: #0f172a;
-  --name-via: #6d28d9;
-  --name-to: #8b5cf6;
+  --name-via: #2f6a66;
+  --name-to: #46918c;
 
   /* Code window syntax colours */
-  --code-keyword: #7c3aed;
-  --code-type: #0e7490;
-  --code-prop: #1d4ed8;
-  --code-string: #15803d;
+  --code-keyword: #2f6a66;
+  --code-type: #8a5a00;
+  --code-prop: #334155;
+  --code-string: #b4530a;
   --code-punct: #64748b;
 
   color-scheme: light;
@@ -51,27 +51,27 @@
   --muted: #1c1c1c;
   --muted-foreground: #a3a3a3;
   --border: #2e2e2e;
-  --primary: #8b5cf6;
-  --primary-strong: #7c3aed;
-  --primary-soft: #a78bfa;
+  --primary: #46918c;
+  --primary-strong: #397c78;
+  --primary-soft: #77c5c0;
   --primary-foreground: #ffffff;
-  --accent: #22d3ee;
+  --accent: #92d3cf;
   --success: #22c55e;
-  --ring: #a78bfa;
+  --ring: #61b8b3;
 
   --star: 255 255 255;
   --star-alpha: 1;
-  --ray: 214 204 255;
+  --ray: 190 230 226;
   --ray-alpha: 1;
-  --glow: rgb(139 92 246 / 0.22);
+  --glow: rgb(57 124 120 / 0.3);
   --name-from: #fafafa;
-  --name-via: #c4b5fd;
-  --name-to: #8b5cf6;
+  --name-via: #b5e3e0;
+  --name-to: #4da39e;
 
-  --code-keyword: #c084fc;
-  --code-type: #67e8f9;
-  --code-prop: #93c5fd;
-  --code-string: #86efac;
+  --code-keyword: #77c5c0;
+  --code-type: #e6c07b;
+  --code-prop: #d4d4d8;
+  --code-string: #f2b48a;
   --code-punct: #a1a1aa;
 
   color-scheme: dark;
@@ -310,9 +310,9 @@
 
 /* Glowing ring used in the contact section. */
 .orb-ring {
-  background: conic-gradient(from 0deg, #f472b6, #8b5cf6 25%, #22d3ee 50%, #34d399 62%, transparent 75%, #f472b6);
+  background: conic-gradient(from 0deg, #b5e3e0, #397c78 25%, #77c5c0 50%, #4da39e 62%, transparent 75%, #b5e3e0);
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-  filter: drop-shadow(0 0 18px rgb(139 92 246 / 0.55)) drop-shadow(0 0 40px rgb(34 211 238 / 0.25));
+  filter: drop-shadow(0 0 18px rgb(57 124 120 / 0.6)) drop-shadow(0 0 40px rgb(119 197 192 / 0.25));
 }
 
 /* Project list: hover band that slides in from the edge the pointer entered. */
