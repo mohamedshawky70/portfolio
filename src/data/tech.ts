@@ -4,7 +4,6 @@ import {
   Blocks,
   Boxes,
   Braces,
-  Bot,
   BrainCircuit,
   Bug,
   CalendarClock,
@@ -47,10 +46,12 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
+import { BsOpenai } from "react-icons/bs";
 import { DiMsqlServer } from "react-icons/di";
 import {
   SiBootstrap,
   SiClaude,
+  SiClaudecode,
   SiCloudinary,
   SiCplusplus,
   SiCursor,
@@ -86,7 +87,8 @@ export const techIconSet = {
   "ti-github-copilot": SiGithubcopilot,
   "ti-cursor": SiCursor,
   "ti-claude": SiClaude,
-  "ti-bot": Bot,
+  "ti-openai": BsOpenai,
+  "ti-claude-code": SiClaudecode,
   "ti-wand-sparkles": WandSparkles,
   "ti-refresh": RefreshCcw,
   "ti-bug": Bug,
@@ -277,8 +279,9 @@ const tech: Record<string, TechMeta> = {
   // AI-assisted development
   "GitHub Copilot": { icon: "ti-github-copilot" },
   Cursor: { icon: "ti-cursor" },
-  ChatGPT: { icon: "ti-bot" },
+  ChatGPT: { icon: "ti-openai" },
   Claude: { icon: "ti-claude", color: "#D97757" },
+  "Claude Code": { icon: "ti-claude-code", color: "#D97757" },
   "Code Generation": { icon: "ti-wand-sparkles", color: TEAL },
   "Refactoring & Optimization": { icon: "ti-refresh", color: TEAL },
   "Debugging & Troubleshooting": { icon: "ti-bug", color: TEAL },
