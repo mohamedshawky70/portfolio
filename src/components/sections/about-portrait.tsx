@@ -4,8 +4,19 @@ import cutout from "@/assets/profile/portrait-cutout.webp";
 import { profile } from "@/data/portfolio";
 import { TechIcon } from "@/components/ui/tech";
 
-/** Logos that orbit the portrait. */
-const orbit = ["C#", ".NET", "PostgreSQL", "SQL Server", "Docker", "SignalR"];
+/** Logos that orbit the portrait: core stack with the AI tools spread between them. */
+const orbit = [
+  "C#",
+  "GitHub Copilot",
+  ".NET",
+  "PostgreSQL",
+  "Cursor",
+  "SQL Server",
+  "Claude Code",
+  "Docker",
+  "ChatGPT",
+  "SignalR",
+];
 
 /** Both photo layers must request the same image, so they share one `sizes` value. */
 const sizes = "(min-width: 1024px) 384px, (min-width: 640px) 352px, 288px";
