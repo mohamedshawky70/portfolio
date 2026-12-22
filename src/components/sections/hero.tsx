@@ -90,7 +90,7 @@ export function Hero() {
         <div className="relative animate-fade-up" style={{ animationDelay: "0.4s" }}>
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 rounded-[2rem] bg-[radial-gradient(closest-side,rgb(139_92_246/0.28),transparent)] blur-2xl sm:-inset-6"
+            className="absolute inset-0 -z-10 rounded-[2rem] bg-[radial-gradient(closest-side,rgb(57_124_120/0.38),transparent)] blur-2xl sm:-inset-6"
           />
           <div className="animate-float">
             <CodeWindow className="mx-auto max-w-md lg:ml-auto" />

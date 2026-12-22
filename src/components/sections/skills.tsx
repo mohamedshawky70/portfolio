@@ -6,17 +6,19 @@ import {
   Plug,
   Server,
   ShieldCheck,
+  Sparkles,
   Webhook,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { marqueeRows, skillGroups, type SkillGroup } from "@/data/portfolio";
+import { marqueeRows, skillGroups } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TechChip, TechIcon } from "@/components/ui/tech";
 import { cn } from "@/lib/utils";
 
-const groupIcons: Record<SkillGroup["icon"], LucideIcon> = {
+/** Icon per skill group; indexing by `SkillGroup["icon"]` fails to compile if a group has no icon. */
+const groupIcons = {
   languages: CodeXml,
   backend: Server,
   api: Webhook,
@@ -26,7 +28,8 @@ const groupIcons: Record<SkillGroup["icon"], LucideIcon> = {
   integrations: Plug,
   observability: Activity,
   tools: Wrench,
-};
+  ai: Sparkles,
+} satisfies Record<string, LucideIcon>;
 
 const rowDurations = ["55s", "62s", "50s"];
 
@@ -82,7 +85,12 @@ export function Skills() {
           {skillGroups.map((group, index) => {
             const Icon = groupIcons[group.icon];
             return (
-              <Reveal as="li" key={group.id} delay={(index % 3) * 0.08}>
+              <Reveal
+                as="li"
+                key={group.id}
+                delay={(index % 3) * 0.08}
+                className={cn(group.id === "ai" && "lg:col-span-3")}
+              >
                 <article className="group h-full rounded-2xl border border-border bg-card/60 p-6 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primary/45 hover:shadow-xl hover:shadow-primary/10">
                   <header className="mb-5 flex items-center gap-3">
                     <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary-soft ring-1 ring-primary/20 transition-colors duration-300 ring-inset group-hover:bg-primary-strong group-hover:text-white">

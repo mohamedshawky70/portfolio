@@ -70,7 +70,7 @@ export function Contact() {
                 className="pointer-events-none absolute -right-36 -bottom-36 -z-10 hidden size-72 sm:block"
               >
                 <div className="orb-ring absolute inset-0 animate-spin-slow rounded-full" />
-                <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgb(139_92_246/0.2),transparent)]" />
+                <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgb(57_124_120/0.3),transparent)]" />
               </div>
               <p className="inline-flex w-fit items-center gap-2 rounded-full bg-success/12 px-3 py-1 text-xs font-semibold text-success ring-1 ring-success/30 ring-inset">
                 <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />

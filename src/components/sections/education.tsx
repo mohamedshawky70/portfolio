@@ -37,7 +37,7 @@ export function Education() {
               <article className="relative overflow-hidden rounded-3xl border border-border bg-card/60 p-7 backdrop-blur sm:p-8">
                 <div
                   aria-hidden="true"
-                  className="absolute -top-16 -right-16 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(139_92_246/0.25),transparent)]"
+                  className="absolute -top-16 -right-16 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(57_124_120/0.35),transparent)]"
                 />
                 <span className="grid size-12 place-items-center rounded-2xl bg-primary-strong text-white shadow-lg shadow-primary/30">
                   <GraduationCap className="size-6" aria-hidden="true" />

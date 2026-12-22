@@ -21,7 +21,7 @@ export function AboutPortrait() {
       <div className="relative aspect-square">
         <div
           aria-hidden="true"
-          className="absolute -inset-12 rounded-full bg-[radial-gradient(closest-side,rgb(139_92_246/0.3),transparent)]"
+          className="absolute -inset-12 rounded-full bg-[radial-gradient(closest-side,rgb(57_124_120/0.42),transparent)]"
         />
 
         {/* Orbit of technology logos */}
@@ -48,11 +48,11 @@ export function AboutPortrait() {
         {/* Spinning gradient ring and the studio backdrop inside it */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,#a78bfa,#7c3aed,#22d3ee,#f472b6,#a78bfa)]"
+          className="absolute inset-0 animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,#92d3cf,#397c78,#daf1f0,#2f6a66,#92d3cf)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-1 rounded-full bg-[radial-gradient(circle_at_50%_36%,#5b2fb8_0%,#2a1559_40%,#0f0a1f_78%)]"
+          className="absolute inset-1 rounded-full bg-[radial-gradient(circle_at_50%_36%,#3c827d_0%,#1a3a38_40%,#0b1514_78%)]"
         />
 
         {/* Photo clipped to the circle */}
