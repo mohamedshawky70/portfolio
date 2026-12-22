@@ -1,5 +1,5 @@
 import { navItems, profile } from "@/data/portfolio";
-import { Monogram } from "@/components/ui/monogram";
+import { Avatar } from "@/components/ui/avatar";
 import { SocialLinks } from "@/components/ui/social-links";
 
 async function CopyrightYear() {
@@ -13,7 +13,7 @@ export function Footer() {
       <div className="container-page grid grid-cols-1 gap-10 py-12 md:grid-cols-[1.4fr_1fr_auto] md:items-start">
         <div className="space-y-4">
           <a href="#home" className="inline-flex items-center gap-3">
-            <Monogram />
+            <Avatar className="size-11" />
             <span className="leading-tight">
               <span className="block font-bold">{profile.name}</span>
               <span className="block text-sm text-muted-foreground">{profile.role}</span>

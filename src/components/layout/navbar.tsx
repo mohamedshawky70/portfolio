@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navItems, profile, type SectionId } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
-import { Monogram } from "@/components/ui/monogram";
+import { Avatar } from "@/components/ui/avatar";
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -58,7 +58,7 @@ export function Navbar() {
       >
         <nav aria-label="Primary" className="container-page flex h-[4.5rem] items-center justify-between gap-4">
           <a href="#home" className="group flex min-w-0 items-center gap-3 rounded-full" title="Back to top">
-            <Monogram className="transition-transform duration-500 group-hover:scale-105 group-hover:rotate-[-8deg]" />
+            <Avatar priority className="transition-transform duration-500 group-hover:scale-110" />
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-[0.95rem] font-bold text-foreground">{profile.shortName}</span>
               <span className="block truncate text-xs text-muted-foreground">{profile.role}</span>
