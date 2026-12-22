@@ -93,7 +93,16 @@ export type SkillGroup = {
   id: string;
   title: string;
   icon:
-    "languages" | "backend" | "api" | "data" | "architecture" | "security" | "integrations" | "observability" | "tools";
+    | "languages"
+    | "backend"
+    | "api"
+    | "data"
+    | "architecture"
+    | "security"
+    | "integrations"
+    | "observability"
+    | "tools"
+    | "ai";
   items: string[];
 };
 
@@ -198,6 +207,23 @@ export const skillGroups: SkillGroup[] = [
     title: "Tools & DevOps",
     icon: "tools",
     items: ["Git", "GitHub", "GitLab", "Docker", "Docker Compose", "Visual Studio", "VS Code"],
+  },
+  {
+    id: "ai",
+    title: "AI-Assisted Development",
+    icon: "ai",
+    items: [
+      "GitHub Copilot",
+      "Cursor",
+      "ChatGPT",
+      "Claude",
+      "Code Generation",
+      "Refactoring & Optimization",
+      "Debugging & Troubleshooting",
+      "Code Review",
+      "Unit Test Generation",
+      "Large & Legacy Codebases",
+    ],
   },
 ];
 
